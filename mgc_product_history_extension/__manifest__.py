@@ -14,7 +14,7 @@ by aggregating historical transaction lines natively inside the product and prod
     'license': 'LGPL-3',
     'price': 21.00,
     'currency': 'EUR',
-    'depends': ['product', 'sale', 'purchase', 'stock'],
+    'depends': ['product', 'sale_management', 'purchase', 'stock'],
     'data': [
         'security/ir.model.access.csv',
 
