@@ -1,0 +1,172 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+#   * mgc_product_history_extension
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 16.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-07-11 20:38+0000\n"
+"PO-Revision-Date: 2026-07-11 20:38+0000\n"
+"Last-Translator: Said Kraim\n"
+"Language-Team: Arabic\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__date
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__description
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Description"
+msgstr "الوصف"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__id
+msgid "ID"
+msgstr "المعرف"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line____last_update
+msgid "Last Modified on"
+msgstr "آخر تعديل في"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__reference
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Order"
+msgstr "الطلب"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields.selection,name:mgc_product_history_extension.selection__mgc_product_history_line__history_type__pos
+msgid "Point of Sale"
+msgstr "نقطة البيع"
+
+#. module: mgc_product_history_extension
+#: model:ir.model,name:mgc_product_history_extension.model_product_template
+msgid "Product"
+msgstr "المنتج"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__product_tmpl_id
+msgid "Product Template"
+msgstr "قالب المنتج"
+
+#. module: mgc_product_history_extension
+#: model:ir.model,name:mgc_product_history_extension.model_mgc_product_history_line
+msgid "Product Transaction History Line"
+msgstr "بند سجل معاملات المنتج"
+
+#. module: mgc_product_history_extension
+#: model:ir.model,name:mgc_product_history_extension.model_product_product
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__product_id
+msgid "Product Variant"
+msgstr "متغير المنتج"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Purchase History"
+msgstr "سجل المشتريات"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_product_product__history_purchase_ids
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_product_template__history_purchase_ids
+msgid "Purchase History Lines"
+msgstr "بنود سجل المشتريات"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields.selection,name:mgc_product_history_extension.selection__mgc_product_history_line__history_type__purchase
+msgid "Purchase Order"
+msgstr "أمر الشراء"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__quantity
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields.selection,name:mgc_product_history_extension.selection__mgc_product_history_line__history_type__sale
+msgid "Sale Order"
+msgstr "أمر البيع"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Sale Order / Ticket"
+msgstr "أمر البيع / تذكرة"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Sales History"
+msgstr "سجل المبيعات"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_product_product__history_sale_ids
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_product_template__history_sale_ids
+msgid "Sales History Lines"
+msgstr "بنود سجل المبيعات"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Source"
+msgstr "المصدر"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Subtotal"
+msgstr "الإجمالي الفرعي"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__price_subtotal
+msgid "Total / Subtotal"
+msgstr "الإجمالي / الإجمالي الفرعي"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Total Price Subtotal"
+msgstr "إجمالي السعر الفرعي"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Total Price Unit"
+msgstr "إجمالي سعر الوحدة"
+
+#. module: mgc_product_history_extension
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__history_type
+msgid "Type"
+msgstr "النوع"
+
+#. module: mgc_product_history_extension
+#: model:ir.model.fields,field_description:mgc_product_history_extension.field_mgc_product_history_line__price_unit
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_product_form_view
+#: model_terms:ir.ui.view,arch_db:mgc_product_history_extension.mgc_product_template_form_view
+msgid "Unit Price"
+msgstr "سعر الوحدة"
