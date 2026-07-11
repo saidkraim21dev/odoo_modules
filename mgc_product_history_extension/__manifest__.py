@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Product Sales & Purchase History Extension',
-    'version': '16.0.1.0.0',
+    'version': '17.0.1.0.0',
     'category': 'Sales/Management',
     'summary': 'View Sales, Purchase, and PoS line history on Product and Variant views instantly.',
     'description': """
@@ -14,7 +14,7 @@ by aggregating historical transaction lines natively inside the product and prod
     'license': 'LGPL-3',
     'price': 21.00,
     'currency': 'EUR',
-    'depends': ['product', 'sale', 'purchase', 'stock'],
+    'depends': ['product', 'sale_management', 'purchase', 'stock'],
     'data': [
         'security/ir.model.access.csv',
 
