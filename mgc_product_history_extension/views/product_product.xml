@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="mgc_product_product_form_view" model="ir.ui.view">
+        <field name="name">mgc.product.product.form.view</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+
+                <page string="Purchase History" name="purchase_history_tab">
+                    <field name="history_purchase_ids" readonly="1">
+                        <list default_order="date desc" create="false" edit="false" delete="false">
+                            <field name="reference" string="Order"/>
+                            <field name="date" string="Date" widget="date"/>
+                            <field name="description" string="Description"/>
+                            <field name="price_unit" string="Unit Price" widget="monetary"
+                                   sum="Total Price Unit"/>
+                            <field name="quantity" string="Quantity" sum="Total Quantity"/>
+                            <field name="price_subtotal" string="Subtotal" widget="monetary"
+                                   sum="Total Price Subtotal"/>
+                        </list>
+                    </field>
+                </page>
+
+                <page string="Sales History" name="sales_history_tab">
+                    <field name="history_sale_ids" readonly="1">
+                        <list default_order="date desc" create="false" edit="false" delete="false">
+                            <field name="reference" string="Sale Order / Ticket"/>
+                            <field name="date" string="Date" widget="date"/>
+                            <field name="history_type" string="Source" optional="show"/>
+                            <field name="description" string="Description"/>
+                            <field name="price_unit" string="Unit Price" widget="monetary"
+                                   sum="Total Price Unit"/>
+                            <field name="quantity" string="Quantity" sum="Total Quantity"/>
+                            <field name="price_subtotal" string="Subtotal" widget="monetary"
+                                   sum="Total Price Subtotal"/>
+                        </list>
+                    </field>
+                </page>
+
+
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>
