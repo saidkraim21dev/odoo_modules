@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_margin" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.margin</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="10"/>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Analyse Marge"
+                     string="Analyse Marge Sale &amp; PoS"
+                     name="sale_pos_margin"
+                     data-key="sale_pos_margin"
+                     logo="/sale/static/description/icon.png">
+
+                    <block title="Analyse de Marge (Sale &amp; PoS)" id="margin_analysis_settings">
+                        <setting help="Inclure les commandes de vente standard (Sale Orders) dans le rapport">
+                            <field name="margin_include_sale"/>
+                        </setting>
+                        <setting help="Inclure les sessions et commandes du Point de Vente (PoS) dans le rapport">
+                            <field name="margin_include_pos"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

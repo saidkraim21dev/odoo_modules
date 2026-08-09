@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sales & PoS Gross Margin Analysis · Odoo 19</title>
+    <!-- Font Awesome 6 (gratuit) pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f8f9fc;
+            color: #1e293b;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== WRAPPER ========== */
+        .odoo-app {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px 60px;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            background: linear-gradient(145deg, #4a2e44 0%, #2d1d29 100%);
+            border-radius: 24px;
+            padding: 56px 48px 48px;
+            margin: 32px 0 48px;
+            color: #fff;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(74, 46, 68, 0.25);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(4px);
+            padding: 4px 16px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-badge.primary {
+            background: #00a09d;
+            color: #fff;
+            border-color: #00a09d;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content h1 span {
+            color: #b8a0b0;
+        }
+
+        .hero-content p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 540px;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: default;
+        }
+
+        .btn-primary {
+            background: #fff;
+            color: #4a2e44;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.01);
+        }
+
+        /* ========== SECTION TITLES ========== */
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #64748b;
+            font-size: 16px;
+            max-width: 640px;
+            margin: 0 auto 40px;
+        }
+
+        /* ========== FEATURES GRID ========== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 56px;
+        }
+
+        .feature-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #eef2f6;
+            transition: all 0.25s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+            border-color: #d5c0ce;
+        }
+
+        .feature-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #f3edf0;
+            color: #4a2e44;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .feature-card p {
+            color: #475569;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        /* ========== SCREENSHOTS ========== */
+        .screenshots {
+            margin-bottom: 56px;
+        }
+
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .screenshot-item {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #eef2f6;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .screenshot-item:hover {
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+        }
+
+        .screenshot-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 24px;
+            background: #fafbfc;
+            border-bottom: 1px solid #eef2f6;
+            font-weight: 600;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .screenshot-header .tag {
+            font-weight: 400;
+            font-size: 12px;
+            background: #e9ecef;
+            padding: 2px 12px;
+            border-radius: 100px;
+            color: #475569;
+        }
+
+        .screenshot-body {
+            padding: 20px;
+            text-align: center;
+            background: #fafbfc;
+        }
+
+        .screenshot-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            border: 1px solid #e9edf2;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s ease;
+        }
+
+        .screenshot-body img:hover {
+            transform: scale(1.005);
+        }
+
+        .screenshot-body img.small {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .screenshot-desc {
+            padding: 14px 24px 20px;
+            background: #fff;
+            font-size: 14px;
+            color: #475569;
+            border-top: 1px solid #eef2f6;
+        }
+
+        .screenshot-desc strong {
+            color: #1e293b;
+        }
+
+        /* ========== CTA ========== */
+        .cta-box {
+            background: #1e1b24;
+            border-radius: 20px;
+            padding: 48px 40px;
+            text-align: center;
+            color: #fff;
+            margin-top: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .cta-box h3 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cta-box p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            max-width: 500px;
+            margin: 0 auto 24px;
+        }
+
+        .cta-box .btn {
+            cursor: default;
+        }
+
+        .cta-box .btn-cta {
+            background: #714b67;
+            color: #fff;
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.25s ease;
+        }
+
+        .cta-box .btn-cta:hover {
+            background: #8a5f7e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(113, 75, 103, 0.35);
+        }
+
+        /* ========== FOOTER ========== */
+        .app-footer {
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid #e9edf2;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .app-footer .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .app-footer .meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .app-footer .meta i {
+            color: #8a5f7e;
+        }
+
+        .app-footer .author {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+            .hero-content p {
+                max-width: 100%;
+            }
+            .hero-image {
+                order: -1;
+            }
+            .hero-image img {
+                max-width: 80%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 32px 20px;
+                border-radius: 16px;
+                margin: 16px 0 32px;
+            }
+            .hero-content h1 {
+                font-size: 26px;
+            }
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .hero-image img {
+                max-width: 100%;
+            }
+            .section-title {
+                font-size: 22px;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-box {
+                padding: 32px 20px;
+            }
+            .cta-box h3 {
+                font-size: 22px;
+            }
+            .app-footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+            .app-footer .meta {
+                justify-content: center;
+            }
+            .screenshot-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-badges {
+                gap: 6px;
+            }
+            .hero-badge {
+                font-size: 10px;
+                padding: 2px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="odoo-app">
+
+        <!-- ==================== HERO ==================== -->
+        <header class="hero">
+            <div class="hero-badges">
+                <span class="hero-badge"><i class="fas fa-check-circle" style="margin-right:4px;"></i> Odoo 17 · 18 · 19</span>
+                <span class="hero-badge"><i class="fas fa-balance-scale" style="margin-right:4px;"></i> LGPL-3</span>
+            </div>
+
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Sales &amp; PoS <br><span>Gross Margin Analysis</span></h1>
+                    <p>
+                        Calcul, suivi et optimisation des marges brutes par
+                        <strong>variante de produit</strong> sur les Ventes Directes et le Point de Vente (PoS).
+                    </p>
+                </div>
+                <div class="hero-image">
+                    <img src="banner.png" alt="Sales & PoS Margin Analysis - Aperçu">
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== FEATURES ==================== -->
+        <section>
+            <h2 class="section-title">Pourquoi choisir ce module ?</h2>
+            <p class="section-sub">
+                Une vision consolidée et précise de vos marges, conçue pour les équipes commerciales et la direction.
+            </p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+                    <h4>Analyse Unifiée</h4>
+                    <p>Consolide les lignes de ventes (Sales) et du Point de Vente (PoS) dans un tableau de bord unique.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-cube"></i></div>
+                    <h4>Niveau Variante Produit</h4>
+                    <p>Suivi précis du coût et des marges au niveau de la variante (<code>product.product</code>).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h4>Zéro Impact Performance</h4>
+                    <p>Basé sur une vue SQL PostgreSQL dédiée (<code>_auto = False</code>), sans ralentissement des ventes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h4>Vues Dynamiques</h4>
+                    <p>Pivot, Liste, Graphique&hellip; Analysez vos données sous tous les angles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-calculator"></i></div>
+                    <h4>Marges Précises</h4>
+                    <p>Prix de vente HT, coût unitaire, marge brute totale et pourcentage calculés automatiquement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-sliders-h"></i></div>
+                    <h4>Configurable</h4>
+                    <p>Activez ou désactivez les sources (Ventes, PoS) selon vos besoins métier.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SCREENSHOTS ==================== -->
+        <section class="screenshots">
+            <h2 class="section-title">Aperçu du module</h2>
+            <p class="section-sub">Trois vues clés pour piloter votre marge par variante produit.</p>
+
+            <div class="screenshot-grid">
+
+                <!-- 1 -->
+                <div class="screenshot-item">
+                    <div class="screenshot-header">
+                        <span><i class="fas fa-table" style="color:#714b67;margin-right:8px;"></i> Vue Pivot / Analyse croisée</span>
+                        <span class="tag">Pivot</span>
+                    </div>
+                    <div class="screenshot-body">
+                        <img src="screenshot_pivot.png" alt="Vue pivot">
+                    </div>
+                    <div class="screenshot-desc">
+                        <strong>Analyse Pivot :</strong> Regroupement par Vendeur, Variante Produit, Session PoS ou Canal.
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="screenshot-item">
+                    <div class="screenshot-header">
+                        <span><i class="fas fa-list-ul" style="color:#714b67;margin-right:8px;"></i> Rapport détaillé</span>
+                        <span class="tag">Liste</span>
+                    </div>
+                    <div class="screenshot-body">
+                        <img src="screenshot_list.png" alt="Vue liste" class="small">
+                    </div>
+                    <div class="screenshot-desc">
+                        <strong>Vue Liste :</strong> Détail ligne par ligne avec coût unitaire, prix de vente et marge calculée.
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="screenshot-item">
+                    <div class="screenshot-header">
+                        <span><i class="fas fa-gear" style="color:#714b67;margin-right:8px;"></i> Configuration système</span>
+                        <span class="tag">Paramètres</span>
+                    </div>
+                    <div class="screenshot-body">
+                        <img src="screenshot_settings.png" alt="Vue paramètres">
+                    </div>
+                    <div class="screenshot-desc">
+                        <strong>Configuration :</strong> Activez/Désactivez les sources de données (Ventes, PoS) selon vos besoins.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== CTA ==================== -->
+        <div class="cta-box">
+            <h3>Besoin d'aide ou de personnalisation ?</h3>
+            <p>Développé par <strong>Said Kraim</strong> — contactez-moi pour toute question ou adaptation.</p>
+            <a href="https://www.linkedin.com/in/said-kraim" target="_blank" class="btn-cta">
+                <i class="fab fa-linkedin"></i> Mon profil LinkedIn
+            </a>
+        </div>
+
+
+    </div>
+    <!-- fin .odoo-app -->
+
+</body>
+</html>

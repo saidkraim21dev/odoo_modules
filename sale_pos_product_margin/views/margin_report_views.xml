@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Pivot -->
+    <record id="view_report_sale_pos_product_margin_pivot" model="ir.ui.view">
+        <field name="name">report.sale.pos.product.margin.pivot</field>
+        <field name="model">report.sale.pos.product.margin</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse Marge par Produit" sample="1">
+                <field name="user_id" type="row"/>
+                <field name="product_id" type="row"/>
+                <field name="session_id" type="row"/>
+                <field name="source" type="col"/>
+                <field name="qty_sold" type="measure"/>
+                <field name="total_sales" type="measure"/>
+                <field name="total_cost" type="measure"/>
+                <field name="margin" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Vue Liste -->
+    <record id="view_report_sale_pos_product_margin_tree" model="ir.ui.view">
+        <field name="name">report.sale.pos.product.margin.tree</field>
+        <field name="model">report.sale.pos.product.margin</field>
+        <field name="arch" type="xml">
+            <list string="Détail des Marges">
+                <field name="date"/>
+                <field name="source"/>
+                <field name="order_ref"/>
+                <button name="action_open_order"
+                        type="object"
+                        icon="fa-external-link"
+                        class="btn-link"
+                        title="Ouvrir la commande source"/>
+
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="session_id" optional="show" widget="many2one"/>
+                <field name="product_id"/>
+                <field name="qty_sold"/>
+                <field name="sale_price_unit"/>
+                <field name="cost_price_unit"/>
+                <field name="total_sales" sum="Total Ventes"/>
+                <field name="total_cost" sum="Total Coûts"/>
+                <field name="margin" sum="Total Marge"/>
+                <field name="payment_state"
+                       widget="badge"
+                       decoration-success="payment_state == 'paid'"
+                       decoration-warning="payment_state == 'not_paid'"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_report_sale_pos_product_margin_search" model="ir.ui.view">
+        <field name="name">report.sale.pos.product.margin.search</field>
+        <field name="model">report.sale.pos.product.margin</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Marge">
+                <field name="product_id"/>
+                <field name="user_id"/>
+                <field name="session_id"/>
+                <field name="order_ref"/>
+                <group>
+                    <filter string="Vendeur" name="group_user_id" context="{'group_by': 'user_id'}"/>
+                    <filter string="Session PoS" name="group_session_id" context="{'group_by': 'session_id'}"/>
+                    <filter string="Produit" name="group_product_id" context="{'group_by': 'product_id'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source'}"/>
+                    <filter string="Payment State" name="group_payment_state" context="{'group_by': 'payment_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_report_sale_pos_product_margin" model="ir.actions.act_window">
+        <field name="name">Analyse Marge (Sale &amp; PoS)</field>
+        <field name="res_model">report.sale.pos.product.margin</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="search_view_id" ref="view_report_sale_pos_product_margin_search"/>
+    </record>
+
+    <!-- Menu -->
+    <menuitem id="menu_report_sale_pos_product_margin"
+              name="Marge Ventes &amp; PoS"
+              action="action_report_sale_pos_product_margin"
+              parent="sale.menu_sale_report"
+              sequence="20"/>
+</odoo>
